@@ -96,7 +96,8 @@ print(missing_df[missing_df['Valeurs Manquantes'] > 0].sort_values('Valeurs Manq
 # Distribution de la variable cible
 print("\n🎯 Distribution de la variable cible (Loan_Status) :")
 print(df['Loan_Status'].value_counts())
-print(f"\nPourcentage d'approbation : {(df['Loan_Status'].value_counts()['Y'] / len(df)) * 100:.2f}%")
+# Code Corrigé (Ligne 99)
+print(f"\nPourcentage d'approbation : {(df['Loan_Status'].value_counts()[1] / len(df)) * 100:.2f}%")
 
 # Visualisations
 print("\n📊 Création des visualisations...")
@@ -267,8 +268,8 @@ binary_cols = {
     'Gender': {'Male': 1, 'Female': 0},
     'Married': {'Yes': 1, 'No': 0},
     'Education': {'Graduate': 1, 'Not Graduate': 0},
-    'Self_Employed': {'Yes': 1, 'No': 0},
-    'Loan_Status': {'Y': 1, 'N': 0}
+    'Self_Employed': {'Yes': 1, 'No': 0}
+    # 'Loan_Status' est déjà numérique (1 et 0) et ne doit pas être ré-encodé.
 }
 
 for col, mapping in binary_cols.items():
@@ -291,6 +292,8 @@ print("\n" + "="*50)
 print("PARTIE 5 : PRÉPARATION POUR LA MODÉLISATION")
 print("="*50)
 
+# Le bloc de nettoyage des NaN a été supprimé !
+
 # Supprimer Loan_ID si présent
 if 'Loan_ID' in df_encoded.columns:
     df_encoded = df_encoded.drop('Loan_ID', axis=1)
@@ -308,8 +311,8 @@ X_train, X_test, y_train, y_test = train_test_split(
 )
 
 print(f"\n✅ Split effectué :")
-print(f"  - Train set : {X_train.shape[0]} échantillons ({(X_train.shape[0]/len(X))*100:.1f}%)")
-print(f"  - Test set : {X_test.shape[0]} échantillons ({(X_test.shape[0]/len(X))*100:.1f}%)")
+print(f"  - Train set : {X_train.shape[0]} échantillons ({(X_train.shape[0]/len(X))*100:.1f}%)")
+print(f"  - Test set : {X_test.shape[0]} échantillons ({(X_test.shape[0]/len(X))*100:.1f}%)")
 
 # Normalisation
 scaler = StandardScaler()
@@ -317,8 +320,6 @@ X_train_scaled = scaler.fit_transform(X_train)
 X_test_scaled = scaler.transform(X_test)
 
 print(f"\n✅ Normalisation effectuée avec StandardScaler")
-
-
 # ============================================
 # PARTIE 6 : ENTRAÎNEMENT DES MODÈLES
 # ============================================
